@@ -20,6 +20,10 @@ class ProductImage extends StatelessWidget {
 
   String get _assetPath {
     if (imageUrl.startsWith('assets/')) return imageUrl;
+    return _categoryAssetPath;
+  }
+
+  String get _categoryAssetPath {
     switch (category) {
       case 'Protein':
         return 'assets/products/protein.png';
@@ -57,39 +61,46 @@ class ProductImage extends StatelessWidget {
       }
     }
 
-    return Image.asset(
-      _assetPath,
-      width: width,
-      height: height,
-      fit: fit,
-      errorBuilder: (context, error, stackTrace) {
-        final uri = Uri.tryParse(imageUrl);
-        final isNetworkImage = uri != null &&
-            uri.hasAuthority &&
-            (uri.scheme == 'http' || uri.scheme == 'https');
-        if (!isNetworkImage) return _placeholder(context);
-        return Image.network(
-          imageUrl,
-          width: width,
-          height: height,
-          fit: fit,
-          errorBuilder: (_, _, _) => _placeholder(context),
-        );
-      },
-    );
-  }
-
-  Widget _placeholder(BuildContext context) => Container(
+    final uri = Uri.tryParse(imageUrl);
+    final isNetworkImage =
+        uri != null &&
+        uri.hasAuthority &&
+        (uri.scheme == 'http' || uri.scheme == 'https');
+    if (isNetworkImage) {
+      return Image.network(
+        imageUrl,
         width: width,
         height: height,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        ),
-        child: Icon(
-          Icons.image_outlined,
-          size: 56,
-          color: Theme.of(context).colorScheme.outline,
-        ),
+        fit: fit,
+        errorBuilder: (_, _, _) => _categoryAsset(context),
       );
+    }
+
+    return _assetImage(context, _assetPath);
+  }
+
+  Widget _categoryAsset(BuildContext context) =>
+      _assetImage(context, _categoryAssetPath);
+
+  Widget _assetImage(BuildContext context, String path) => Image.asset(
+    path,
+    width: width,
+    height: height,
+    fit: fit,
+    errorBuilder: (_, _, _) => _placeholder(context),
+  );
+
+  Widget _placeholder(BuildContext context) => Container(
+    width: width,
+    height: height,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+    ),
+    child: Icon(
+      Icons.image_outlined,
+      size: 56,
+      color: Theme.of(context).colorScheme.outline,
+    ),
+  );
 }
