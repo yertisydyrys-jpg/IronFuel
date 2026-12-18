@@ -60,11 +60,16 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return BlocListener<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthError) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+            SnackBar(
+              content: Text(state.message),
+              backgroundColor: colorScheme.error,
+            ),
           );
         } else if (state is AuthSuccess) {
           Navigator.pushReplacement(
@@ -84,7 +89,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: const Color(0xFF10130F),
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -102,12 +107,13 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                     Container(
                       padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: colorScheme.surface,
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF15324B)
-                                .withValues(alpha: 0.08),
+                            color: colorScheme.onSurface.withValues(
+                              alpha: 0.08,
+                            ),
                             blurRadius: 28,
                             offset: const Offset(0, 12),
                           ),
@@ -118,12 +124,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            const Text(
+                            Text(
                               'Sign up',
                               style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF172B4D),
+                                color: colorScheme.onSurface,
                               ),
                             ),
                             const SizedBox(height: 20),
@@ -131,6 +137,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               controller: _nameController,
                               textCapitalization: TextCapitalization.words,
                               decoration: _inputDecoration(
+                                context,
                                 label: 'Full name',
                                 icon: Icons.person_outline,
                               ),
@@ -145,6 +152,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               keyboardType: TextInputType.emailAddress,
                               autofillHints: const [AutofillHints.email],
                               decoration: _inputDecoration(
+                                context,
                                 label: 'Email address',
                                 icon: Icons.mail_outline,
                               ),
@@ -164,6 +172,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               obscureText: _obscurePassword,
                               autofillHints: const [AutofillHints.newPassword],
                               decoration: _inputDecoration(
+                                context,
                                 label: 'Password',
                                 icon: Icons.lock_outline,
                                 suffixIcon: IconButton(
@@ -195,6 +204,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               controller: _confirmController,
                               obscureText: _obscureConfirmation,
                               decoration: _inputDecoration(
+                                context,
                                 label: 'Confirm password',
                                 icon: Icons.lock_reset_outlined,
                                 suffixIcon: IconButton(
@@ -229,28 +239,28 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                 vertical: 12,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF4F7FB),
+                                color: colorScheme.surface,
                                 borderRadius: BorderRadius.circular(14),
                               ),
-                              child: const Row(
+                              child: Row(
                                 children: [
                                   Icon(
                                     Icons.person_outline,
-                                    color: Color(0xFF02569B),
+                                    color: colorScheme.secondary,
                                   ),
-                                  SizedBox(width: 12),
+                                  const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
                                       'Account type',
                                       style: TextStyle(
-                                        color: Color(0xFF667085),
+                                        color: colorScheme.secondary,
                                       ),
                                     ),
                                   ),
                                   Text(
                                     'User',
                                     style: TextStyle(
-                                      color: Color(0xFF172B4D),
+                                      color: colorScheme.onSurface,
                                       fontWeight: FontWeight.w700,
                                     ),
                                   ),
@@ -269,14 +279,21 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                               controlAffinity: ListTileControlAffinity.leading,
                               contentPadding: EdgeInsets.zero,
                               dense: true,
-                              activeColor: const Color(0xFF02569B),
+                              activeColor: colorScheme.primary,
+                              checkColor: colorScheme.onPrimary,
                             ),
                             const SizedBox(height: 12),
                             SizedBox(
                               height: 54,
                               child: ElevatedButton(
                                 onPressed: _isSubmitting ? null : _submitForm,
-                                style: _primaryButtonStyle,
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: colorScheme.primary,
+                                  foregroundColor: colorScheme.onPrimary,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14),
+                                  ),
+                                ),
                                 child: _isSubmitting
                                     ? const CircularProgressIndicator()
                                     : const Text(
@@ -299,9 +316,9 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                                   ),
                                 ),
                                 style: OutlinedButton.styleFrom(
-                                  foregroundColor: const Color(0xFF02569B),
-                                  side: const BorderSide(
-                                    color: Color(0xFFD6E3F0),
+                                  foregroundColor: colorScheme.secondary,
+                                  side: BorderSide(
+                                    color: colorScheme.secondary,
                                   ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(14),
@@ -339,25 +356,27 @@ class _AuthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Column(
       children: [
         Container(
           width: 64,
           height: 64,
           decoration: BoxDecoration(
-            color: const Color(0xFF02569B),
+            color: colorScheme.primary,
             borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF02569B).withValues(alpha: 0.22),
+                color: colorScheme.primary.withValues(alpha: 0.22),
                 blurRadius: 18,
                 offset: const Offset(0, 8),
               ),
             ],
           ),
-          child: const Icon(
+          child: Icon(
             Icons.fitness_center,
-            color: Colors.white,
+            color: colorScheme.onPrimary,
             size: 32,
           ),
         ),
@@ -365,8 +384,8 @@ class _AuthHeader extends StatelessWidget {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Color(0xFF172B4D),
+          style: TextStyle(
+            color: colorScheme.onSurface,
             fontSize: 28,
             fontWeight: FontWeight.w800,
           ),
@@ -375,43 +394,38 @@ class _AuthHeader extends StatelessWidget {
         Text(
           subtitle,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: Color(0xFF667085), fontSize: 15),
+          style: TextStyle(color: colorScheme.secondary, fontSize: 15),
         ),
       ],
     );
   }
 }
 
-InputDecoration _inputDecoration({
+InputDecoration _inputDecoration(
+  BuildContext context, {
   required String label,
   required IconData icon,
   Widget? suffixIcon,
 }) {
+  final colorScheme = Theme.of(context).colorScheme;
+
   return InputDecoration(
     labelText: label,
     prefixIcon: Icon(icon),
     suffixIcon: suffixIcon,
     filled: true,
-    fillColor: const Color(0xFFF9FAFC),
+    fillColor: colorScheme.surface,
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: const BorderSide(color: Color(0xFFE4E9F0)),
+      borderSide: BorderSide(color: colorScheme.secondary),
     ),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: const BorderSide(color: Color(0xFFE4E9F0)),
+      borderSide: BorderSide(color: colorScheme.secondary),
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: const BorderSide(color: Color(0xFF02569B), width: 1.5),
+      borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
     ),
   );
 }
-
-const _primaryButtonStyle = ButtonStyle(
-  backgroundColor: WidgetStatePropertyAll(Color(0xFF9EFF00)),
-  foregroundColor: WidgetStatePropertyAll(Colors.white),
-  shape: WidgetStatePropertyAll(
-    RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
-  ),
-);

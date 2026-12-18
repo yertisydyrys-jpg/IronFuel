@@ -83,24 +83,43 @@ class IronFuelApp extends StatelessWidget {
           PointerDeviceKind.trackpad,
         },
       ),
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF9EFF00),
-          brightness: Brightness.light,
-        ),
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF9EFF00),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
+      theme: _fuelHealthTheme(Brightness.light),
+      darkTheme: _fuelHealthTheme(Brightness.dark),
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
       home: initialSignedIn ? const CatalogHomeScreen() : const LoginScreen(),
     );
   }
+}
+
+ThemeData _fuelHealthTheme(Brightness brightness) {
+  const lime = Color(0xFFB6F500);
+  const onLime = Color(0xFF11150A);
+  final isDark = brightness == Brightness.dark;
+  final background = Color(isDark ? 0xFF0B0D0A : 0xFFF6F7F4);
+  final surface = Color(isDark ? 0xFF171A15 : 0xFFFFFFFF);
+  final text = Color(isDark ? 0xFFF5F7F2 : 0xFF111510);
+  final secondary = Color(isDark ? 0xFFADB5A8 : 0xFF60685D);
+  final discount = Color(isDark ? 0xFFFF7182 : 0xFFC83245);
+  final colorScheme =
+      ColorScheme.fromSeed(seedColor: lime, brightness: brightness).copyWith(
+        primary: lime,
+        onPrimary: onLime,
+        secondary: secondary,
+        onSecondary: text,
+        surface: surface,
+        onSurface: text,
+        onSurfaceVariant: secondary,
+        outline: secondary,
+        error: discount,
+        onError: surface,
+      );
+
+  return ThemeData(
+    colorScheme: colorScheme,
+    scaffoldBackgroundColor: background,
+    cardColor: surface,
+    useMaterial3: true,
+  );
 }
 
 class SupabaseSetupRequiredApp extends StatelessWidget {
