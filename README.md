@@ -1,30 +1,66 @@
-# 💳 Personal Finance & Expense Tracker (Flutter Capstone Project)
+# Fuel Health
 
-A modern cross-platform mobile application for tracking personal finance, cards, and daily expenses. Built with Flutter & Dart as part of the Mobile Engineering Capstone Project.
+Fuel Health is a cross-platform sports nutrition and training equipment store
+built with Flutter and Dart. Customers can browse the catalog, manage a cart
+and favorites, and view product details. Administrators can manage products
+and upload product images through Supabase.
 
----
+## Features
 
-## 📱 Features & Milestone 1 Deliverables
-- **User Authentication & Form Validation**: Registration & Login screens with strict form validation using `GlobalKey<FormState>` and custom inputs.
-- **Main Feed & Dashboard**: Responsive layout with balance overview, category filter chips (`ChoiceChip`), and dynamic transaction feeds.
-- **Card Detail View**: Stack-overlay card banner, active/frozen status toggles, card perks with `Wrap` & `Chip` layout, and bottom sticky actions.
-- **Zero RenderFlex Overflow**: Fully responsive design across different mobile screen sizes.
+- Supabase authentication, account profiles, and customer/admin roles.
+- Product catalog with search, category filters, favorites, and product details.
+- Shopping cart and local Store Operations journal.
+- Admin product management and image uploads to Supabase Storage.
+- Private store photo gallery, GPS/location tools, and map view.
+- Persistent notes and light/dark theme preference.
+- Help and support, including billing and subscriptions information.
 
----
+## Architecture
 
-## 🛠 Tech Stack & Architecture
-- **Framework**: Flutter SDK (Material 3 UI)
-- **Language**: Dart (Sound Null Safety)
-- **State Management**: `StatefulWidget` & `setState()`
-- **Project Structure**:
-  ```text
-  lib/
-  ├── main.dart
-  ├── screens/
-  │   ├── login_screen.dart
-  │   ├── registration_screen.dart
-  │   ├── main_feed_screen.dart
-  │   └── detail_screen.dart
-  └── widgets/
-      ├── balance_card.dart
-      └── transaction_card.dart
+- **UI:** Material 3 screens and reusable widgets under `lib/screens/` and
+  `lib/widgets/`.
+- **State:** Provider manages catalog, cart, theme, and local store operations;
+  `AuthCubit` manages authentication state.
+- **Models:** Product, note, store operation, and store photo models live in
+  `lib/models/`.
+- **Repositories:** Product catalog and store photo access are isolated in
+  `lib/repositories/`.
+- **Backend:** Supabase Auth, PostgreSQL (`profiles`, `products`, and
+  `store_photos`), and Storage. Access is controlled by the project's
+  row-level security policies.
+- **Local persistence:** SharedPreferences stores notes, Store Operations,
+  and the theme preference.
+
+## Supabase setup
+
+Create a Supabase project and apply the migrations described in
+[`supabase/README.md`](supabase/README.md). Create a local
+`supabase_config.json` in the project root with your project URL and
+publishable key:
+
+```json
+{
+  "SUPABASE_URL": "https://<project-ref>.supabase.co",
+  "SUPABASE_PUBLISHABLE_KEY": "<your-publishable-key>"
+}
+```
+
+For projects using a legacy anon key, use `SUPABASE_ANON_KEY` instead of
+`SUPABASE_PUBLISHABLE_KEY`. Keep this local config out of source control and
+never use a `service_role` key in the app.
+
+## Run
+
+```powershell
+flutter pub get
+flutter run --dart-define-from-file=supabase_config.json
+```
+
+## Checks
+
+The project currently has **10 passing tests**.
+
+```powershell
+flutter analyze
+flutter test
+```
