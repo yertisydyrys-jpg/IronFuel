@@ -1,0 +1,105 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+/android/local.properties
+/ios/Flutter/Generated.xcconfig
+/ios/Flutter/flutter_export_environment.sh
+/ios/Flutter/ephemeral/
+/macos/Flutter/Flutter-Generated.xcconfig
+/macos/Flutter/flutter_export_environment.sh
+/macos/Flutter/ephemeral/
+/windows/flutter/ephemeral/
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/android/.gradle/
+/android/build/
+/coverage/
+
+# Existing nested checkout belongs to a separate Git repository.
+/IronFuel/
+
+# Local settings, environment files and credentials
+.vscode/
+.env
+.env.*
+*.env
+*.env.*
+.envrc
+.secrets/
+secrets.json
+secrets.properties
+*.local.properties
+local.properties
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.p8
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*service_account*.json
+*.token
+.netrc
+.npmrc
+
+# Keep all Supabase config variants private until a template is sanitized.
+supabase_config*.json
+/supabase/.temp/
+/supabase/.branches/
+
+# Generated build outputs
+build/
+.gradle/
+.kotlin/
+.flutter-plugins
+/linux/flutter/ephemeral/
+*.apk
+*.aab
+*.ipa
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
