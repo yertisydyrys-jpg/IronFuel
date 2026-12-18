@@ -14,6 +14,7 @@ import 'login_screen.dart';
 import 'store_operations_screen.dart';
 import 'media_location_screen.dart';
 import 'notes_screen.dart';
+import 'help_and_support_screen.dart';
 
 class CatalogHomeScreen extends StatelessWidget {
   const CatalogHomeScreen({super.key});
@@ -648,10 +649,16 @@ class _ProfileTab extends StatelessWidget {
                 trailing: Icon(Icons.toggle_on_outlined),
               ),
               const Divider(height: 1),
-              const ListTile(
-                leading: Icon(Icons.help_outline),
-                title: Text('Help and support'),
-                trailing: Icon(Icons.chevron_right),
+              ListTile(
+                leading: const Icon(Icons.help_outline),
+                title: const Text('Help and support'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const HelpAndSupportScreen(),
+                  ),
+                ),
               ),
               const Divider(height: 1),
               ListTile(

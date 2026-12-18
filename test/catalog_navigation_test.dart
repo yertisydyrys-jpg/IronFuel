@@ -60,6 +60,26 @@ void main() {
     expect(find.byType(GridView), findsOneWidget);
   });
 
+  testWidgets('profile opens help and billing screens', (tester) async {
+    await _pumpCatalogHome(tester);
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Help and support'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Help and support'));
+    await tester.pumpAndSettle();
+    expect(find.text('Need help? Start here'), findsOneWidget);
+
+    await tester.tap(find.text('Billing and Subscriptions'));
+    await tester.pumpAndSettle();
+    expect(find.text('Request a refund'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Need help? Start here'), findsOneWidget);
+  });
+
   testWidgets('catalog management denies access without an admin session', (
     tester,
   ) async {
