@@ -34,9 +34,10 @@ class Product extends Equatable {
 
   factory Product.fromJson(Map<String, dynamic> json) {
     final ratingData = json['rating'];
-    final ratingJson = ratingData is Map<String, dynamic>
-        ? ratingData
-        : const <String, dynamic>{};
+    final ratingMap = ratingData is Map<Object?, Object?> ? ratingData : null;
+    final ratingValue = ratingMap?['rate'];
+    final mapReviewCount = ratingMap?['count'];
+    final jsonReviewCount = json['review_count'];
 
     return Product(
       id: (json['id'] as num?)?.toInt() ?? 0,
@@ -46,14 +47,16 @@ class Product extends Equatable {
       description: json['description'] as String? ?? '',
       category: json['category'] as String? ?? '',
       imageUrl: json['image_url'] as String? ?? json['image'] as String? ?? '',
-      rating:
-          (ratingData as num?)?.toDouble() ??
-          (ratingJson['rate'] as num?)?.toDouble() ??
-          0.0,
-      reviewCount:
-          (json['review_count'] as num?)?.toInt() ??
-          (ratingJson['count'] as num?)?.toInt() ??
-          0,
+      rating: ratingData is num
+          ? ratingData.toDouble()
+          : ratingValue is num
+          ? ratingValue.toDouble()
+          : 0.0,
+      reviewCount: jsonReviewCount is num
+          ? jsonReviewCount.toInt()
+          : mapReviewCount is num
+          ? mapReviewCount.toInt()
+          : 0,
       stock: (json['stock'] as num?)?.toInt() ?? 0,
       weight: json['weight'] as String? ?? '',
       flavor: json['flavor'] as String? ?? '',

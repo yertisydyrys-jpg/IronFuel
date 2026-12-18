@@ -25,4 +25,23 @@ void main() {
     expect(row, isNot(contains('id')));
     expect(Product.fromJson({'id': product.id, ...row}), product);
   });
+
+  test('product parses numeric and map rating formats safely', () {
+    final numericRating = Product.fromJson({'rating': 4.75});
+    expect(numericRating.rating, 4.75);
+    expect(numericRating.reviewCount, 0);
+
+    final mapRating = Product.fromJson({
+      'rating': {'rate': 4.5, 'count': 23},
+    });
+    expect(mapRating.rating, 4.5);
+    expect(mapRating.reviewCount, 23);
+
+    final malformedRating = Product.fromJson({
+      'rating': {'rate': '4.5', 'count': '23'},
+      'review_count': '23',
+    });
+    expect(malformedRating.rating, 0.0);
+    expect(malformedRating.reviewCount, 0);
+  });
 }
