@@ -571,7 +571,7 @@ class _ProfileTab extends StatelessWidget {
         const CircleAvatar(radius: 42, child: Icon(Icons.person, size: 42)),
         const SizedBox(height: 12),
         Text(
-          'Welcome, Athlete',
+          'Fuel Health',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineSmall
               ?.copyWith(fontWeight: FontWeight.bold),
