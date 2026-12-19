@@ -148,28 +148,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       appBar: AppBar(
         title: const Text('Product details'),
         actions: [
-          Consumer<CartProvider>(
-            builder: (context, cart, _) => IconButton(
-              tooltip: 'Open cart (${cart.itemCount} items)',
-              onPressed: () => Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(builder: (_) => const CartScreen()),
-              ),
-              icon: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  const Icon(Icons.shopping_cart_outlined),
-                  Positioned(
-                    top: -8,
-                    right: -8,
-                    child: Badge(
-                      isLabelVisible: cart.itemCount > 0,
-                      label: Text('${cart.itemCount}'),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          const CartButton(),
           IconButton(
             tooltip: 'Share product',
             onPressed: _showShareSheet,
@@ -275,15 +254,22 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   return SizedBox(
                     width: double.infinity,
                     child: FilledButton.icon(
-                      onPressed: () =>
-                          context.read<CartProvider>().toggleItem(product),
+                      onPressed: cart.busy || (!isInCart && !cart.canAdd(product))
+                          ? null
+                          : () => cart.toggleItem(product),
                       icon: Icon(
                         isInCart
                             ? Icons.remove_shopping_cart
                             : Icons.add_shopping_cart,
                       ),
                       label: Text(
-                        isInCart ? 'Remove from Cart' : 'Add to Cart',
+                        isInCart
+                            ? 'Remove from Cart'
+                            : product.stock == 0
+                            ? 'Out of stock'
+                            : !cart.busy && !cart.canAdd(product)
+                            ? 'Cart limit reached'
+                            : 'Add to Cart',
                       ),
                     ),
                   );

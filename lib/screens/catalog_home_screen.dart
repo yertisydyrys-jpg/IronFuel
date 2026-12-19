@@ -15,6 +15,8 @@ import 'store_operations_screen.dart';
 import 'media_location_screen.dart';
 import 'notes_screen.dart';
 import 'help_and_support_screen.dart';
+import 'cart_screen.dart';
+import 'orders_screen.dart';
 
 class CatalogHomeScreen extends StatelessWidget {
   const CatalogHomeScreen({super.key});
@@ -104,6 +106,8 @@ class CatalogHomeScreen extends StatelessWidget {
               );
             },
           ),
+          if (context.select<CatalogProvider, bool>((c) => c.selectedTab < 2))
+            const CartButton(),
         ],
       ),
       body: Selector<CatalogProvider, int>(
@@ -600,6 +604,16 @@ class _ProfileTab extends StatelessWidget {
                 },
               ),
               const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.receipt_long_outlined),
+                title: const Text('My orders'),
+                subtitle: const Text('Payments and receipts'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(builder: (_) => const OrdersScreen()),
+                ),
+              ),
               if (isAdmin) ...[
                 ListTile(
                   leading: const Icon(Icons.inventory_2_outlined),

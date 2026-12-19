@@ -10,6 +10,7 @@ import 'providers/cart_provider.dart';
 import 'providers/catalog_provider.dart';
 import 'providers/store_operations_provider.dart';
 import 'providers/theme_settings.dart';
+import 'repositories/order_repository.dart';
 import 'repositories/product_repository.dart';
 import 'repositories/store_photo_repository.dart';
 import 'screens/catalog_home_screen.dart';
@@ -46,7 +47,14 @@ Future<void> main() async {
         child: ChangeNotifierProvider<ThemeSettings>(
           create: (_) => ThemeSettings(prefs, initialDarkMode),
           child: ChangeNotifierProvider(
-            create: (_) => CartProvider(),
+            create: (_) => CartProvider(
+              prefs: prefs,
+              userId: supabase.auth.currentUser?.id,
+              users: supabase.auth.onAuthStateChange.map(
+                (event) => event.session?.user.id,
+              ),
+              orders: SupabaseOrderRepository(supabase),
+            ),
             child: ChangeNotifierProvider(
               create: (_) =>
                   CatalogProvider(repository: ProductRepository(supabase)),
